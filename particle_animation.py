@@ -8,9 +8,10 @@ q = 1.0
 m = 1.0
 B = np.array([0, 0, 1.0]) # creating a uniform magnetic field
 
+# creating Lorentz force 
 def Lorentz(t, state):
     x, y, z, vx, vy, vz = state
-    v = np.array([vx, vy, vz])
+    v = np.array([vx, vy, vz]) #particle velocity
 
     force = (q/m) * np.cross(v, B)
 
@@ -28,6 +29,12 @@ sol = solve_ivp(Lorentz, tspan, state0, t_eval=t_eval)
 fig = plt.figure()
 ax = fig.add_subplot(projection='3d')
 line, = ax.plot([], [], [], lw = 2)
+
+# creating axis labels and title
+ax.set_xlabel("x (arb. units)")
+ax.set_ylabel("y (arb. units)")
+ax.set_zlabel("z (arb. units)")
+ax.set_title("3D Charged Particle Dynamics Simulation in a Uniform Magnetic Field")
 
 # updating line
 def update(frame):
