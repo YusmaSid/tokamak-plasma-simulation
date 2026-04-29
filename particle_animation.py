@@ -45,9 +45,9 @@ def update(frame):
 
 # animation object
 animation = FuncAnimation(fig, update, frames=len(t_eval), interval=20)
-ax.set_xlim(-2, 2)
-ax.set_ylim(-2, 2)
-ax.set_zlim(-2, 2)
+ax.set_xlim(-5, 5)
+ax.set_ylim(-5, 5)
+ax.set_zlim(-5, 5)
 
 base_dir = os.path.dirname(__file__)
 results_dir = os.path.join(base_dir, "results")
